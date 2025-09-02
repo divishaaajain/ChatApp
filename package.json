@@ -1,0 +1,37 @@
+{
+  "name": "chat-application",
+  "version": "1.0.0",
+  "description": "Real-time chat application with content moderation",
+  "main": "server/app.js",
+  "scripts": {
+    "start": "nodemon server/app.js",
+    "dev": "nodemon server/app.js",
+    "setup-db": "node server/scripts/setupDatabase.js",
+    "reset-db": "node server/scripts/resetDatabase.js"
+  },
+  "keywords": ["chat", "websocket", "real-time", "moderation"],
+  "author": "Developer",
+  "license": "MIT",
+  "dependencies": {
+    "express": "^4.18.2",
+    "socket.io": "^4.7.2",
+    "jsonwebtoken": "^9.0.2",
+    "bcryptjs": "^2.4.3",
+    "cors": "^2.8.5",
+    "helmet": "^7.0.0",
+    "express-rate-limit": "^6.10.0",
+    "dotenv": "^16.3.1",
+    "sequelize": "^6.35.0",
+    "pg": "^8.11.3",
+    "pg-hstore": "^2.3.4",
+    "mongoose": "^7.5.0",
+    "joi": "^17.9.2",
+    "bad-words": "^3.0.4",
+    "express-validator": "^7.0.1",
+    "compression": "^1.7.4",
+    "morgan": "^1.10.0"
+  },
+  "devDependencies": {
+    "nodemon": "^3.0.1"
+  }
+}

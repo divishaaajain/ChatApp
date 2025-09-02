@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ChatBox</title>
+    <meta http-equiv="Content-Security-Policy" content="
+        default-src 'self';
+        script-src 'self' 'unsafe-inline' https://cdnjs.cloudflare.com;
+        style-src 'self' 'unsafe-inline' https://cdnjs.cloudflare.com;
+        font-src 'self' https://cdnjs.cloudflare.com;
+        img-src 'self' data: https:;
+        connect-src 'self' http://localhost:3000 ws://localhost:3000 ws: wss:;
+    ">
+     <!-- connect-src 'self' ws: wss:; -->
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <!-- Loading Screen -->
+    <div id="loading" class="loading">
+        <div class="loading-spinner">
+            <i class="fas fa-spinner fa-spin"></i>
+            <p>Loading chat application...</p>
+        </div>
+    </div>
+
+    <!-- Authentication Section -->
+    <div id="auth-section" class="auth-section">
+        <div class="auth-container">
+            <div class="auth-header">
+                <h1><i class="fas fa-comments"></i> ChatBox</h1>
+                <p>Connect and communicate with your team</p>
+            </div>
+
+            <!-- Login Form -->
+            <div id="login-form" class="auth-form active">
+                <h2>Sign In</h2>
+                <form id="loginForm">
+                    <div class="form-group">
+                        <i class="fas fa-envelope"></i>
+                        <input type="email" id="loginEmail" placeholder="Email address" required>
+                    </div>
+                    <div class="form-group">
+                        <i class="fas fa-lock"></i>
+                        <input type="password" id="loginPassword" placeholder="Password" required>
+                    </div>
+                    <button type="submit" class="btn btn-primary">
+                        <i class="fas fa-sign-in-alt"></i> Sign In
+                    </button>
+                </form>
+                <p class="auth-switch">
+                    Don't have an account? 
+                    <a href="#" id="show-register-link">Sign up here</a>
+                </p>
+            </div>
+
+            <!-- Register Form -->
+            <div id="register-form" class="auth-form">
+                <h2>Create Account</h2>
+                <form id="registerForm">
+                    <div class="form-group">
+                        <i class="fas fa-user"></i>
+                        <input type="text" id="registerUsername" placeholder="Username" required>
+                    </div>
+                    <div class="form-group">
+                        <i class="fas fa-envelope"></i>
+                        <input type="email" id="registerEmail" placeholder="Email address" required>
+                    </div>
+                    <div class="form-group">
+                        <i class="fas fa-lock"></i>
+                        <input type="password" id="registerPassword" placeholder="Password" required>
+                    </div>
+                    <button type="submit" class="btn btn-primary">
+                        <i class="fas fa-user-plus"></i> Create Account
+                    </button>
+                </form>
+                <p class="auth-switch">
+                    Already have an account? 
+                    <a href="#" id="show-login-link">Sign in here</a>
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Chat Interface -->
+    <div id="chat-section" class="chat-section">
+        <!-- Sidebar -->
+        <div class="sidebar">
+            <!-- User Profile -->
+            <div class="user-profile">
+                <div class="user-avatar">
+                    <i class="fas fa-user-circle"></i>
+                    <div class="user-status-indicator online" id="current-user-status" title="Online"></div>
+                </div>
+                <div class="user-info">
+                    <span id="current-username">User</span>
+                    <div class="user-actions">
+                        <button onclick="showProfile()" title="Profile Settings">
+                            <i class="fas fa-cog"></i>
+                        </button>
+                        <button onclick="logout()" title="Logout">
+                            <i class="fas fa-sign-out-alt"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Scrollable Content Area -->
+            <div class="sidebar-content">
+                <!-- Channel Navigation -->
+                <div class="channel-section">
+                    <div class="section-header">
+                        <h3><i class="fas fa-hashtag"></i> My Channels</h3>
+                        <button onclick="showCreateChannel()" title="Create Channel">
+                            <i class="fas fa-plus"></i>
+                        </button>
+                    </div>
+                    <div id="channel-list" class="channel-list">
+                    </div>
+                </div>
+
+                <!-- Public Channels -->
+                <div class="channel-section">
+                    <div class="section-header">
+                        <h3><i class="fas fa-globe"></i> Public Channels</h3>
+                        <button onclick="refreshPublicChannels()" title="Refresh">
+                            <i class="fas fa-refresh"></i>
+                        </button>
+                    </div>
+                    <div id="public-channel-list" class="channel-list">
+                    </div>
+                </div>
+
+                <!-- Channel Members -->
+                <div class="channel-members" id="channel-members-section" style="display: none;">
+                    <h3><i class="fas fa-users"></i> Channel Members</h3>
+                    <div id="channel-members-list" class="users-list">
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Main Content -->
+        <div class="main-content">
+            <!-- Chat Header -->
+            <div class="chat-header">
+                <div class="channel-info">
+                    <h2 id="current-channel-name">Select a Channel</h2>
+                    <span id="current-channel-description"></span>
+                </div>
+                <div class="chat-actions">
+                    <button id="flagged-messages-btn" onclick="showFlaggedMessages()" title="View Flagged Messages" style="display: none;">
+                        <i class="fas fa-flag"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Messages Area -->
+            <div class="messages-container">
+                <div id="messages-list" class="messages-list">
+                    <div class="no-channel-selected">
+                        <i class="fas fa-comments"></i>
+                        <h3>Welcome to ChatBox</h3>
+                        <p>Select a channel from the sidebar to start chatting</p>
+                    </div>
+                </div>
+                <div id="typing-indicators" class="typing-indicators"></div>
+            </div>
+
+            <!-- Message Input -->
+            <div class="message-input-container">
+                <div class="message-input">
+                    <input type="text" id="message-input" placeholder="Type your message..." maxlength="2000">
+                    <button id="send-btn" onclick="sendMessage()" title="Send Message">
+                        <i class="fas fa-paper-plane"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modals -->
+    
+    <!-- Create Channel Modal -->
+    <div id="create-channel-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Create New Channel</h3>
+                <span class="close" onclick="closeModal('create-channel-modal')">&times;</span>
+            </div>
+            <form id="createChannelForm">
+                <div class="form-group">
+                    <label>Channel Name</label>
+                    <input type="text" id="channelName" placeholder="Enter channel name" required>
+                </div>
+                <div class="form-group">
+                    <label>Description</label>
+                    <textarea id="channelDescription" placeholder="Enter channel description"></textarea>
+                </div>
+                <div class="form-group">
+                    <label>
+                        <input type="checkbox" id="channelPrivate">
+                        Private Channel
+                    </label>
+                </div>
+                <div class="modal-actions">
+                    <button type="button" onclick="closeModal('create-channel-modal')" class="btn btn-secondary">Cancel</button>
+                    <button type="submit" class="btn btn-primary">Create Channel</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Profile Modal -->
+    <div id="profile-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Profile Settings</h3>
+                <span class="close" onclick="closeModal('profile-modal')">&times;</span>
+            </div>
+            <form id="profileForm">
+                <div class="form-group">
+                    <label>Username</label>
+                    <input type="text" id="profileUsername" required>
+                </div>
+                <div class="form-group">
+                    <label>Email</label>
+                    <input type="email" id="profileEmail" required>
+                </div>
+                <div class="modal-actions">
+                    <button type="button" onclick="closeModal('profile-modal')" class="btn btn-secondary">Cancel</button>
+                    <button type="submit" class="btn btn-primary">Update Profile</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Channel Members Modal -->
+    <div id="members-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Channel Members</h3>
+                <span class="close" onclick="closeModal('members-modal')">&times;</span>
+            </div>
+            <div id="members-list" class="members-list">
+            </div>
+        </div>
+    </div>
+
+    <!-- Error/Success Toast -->
+    <div id="toast" class="toast">
+        <div id="toast-content" class="toast-content">
+            <i class="fas fa-info-circle"></i>
+            <span id="toast-message">Message</span>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/socket.io/4.7.2/socket.io.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
