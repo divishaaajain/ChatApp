@@ -78,14 +78,9 @@ A modern real-time chat application with automated content moderation, built wit
 - MongoDB Atlas account (or local MongoDB)
 - npm package manager
 
-### 1. Clone and Install Dependencies
+### 1. Install Dependencies
 
-```bash
-# Clone the repository
-git clone <repository-url>
-cd chat-application
-
-# Install dependencies
+```
 npm install
 ```
 
@@ -560,7 +555,6 @@ server/
 ├── services/           # Business logic services
 │   ├── socket.service.js    # WebSocket handling
 │   └── moderation.service.js # Content moderation
-├── scripts/            # Database and utility scripts
 └── utils/              # Utility functions
 
 client/
@@ -599,14 +593,6 @@ client/
 4. **CDN Integration**: Serve static frontend assets via CDN
 5. **Microservices**: Split moderation service for independent scaling
 
-## Contributing
-
-1. Fork the repository
-2. Create a feature branch (`git checkout -b feature/amazing-feature`)
-3. Commit your changes (`git commit -m 'Add amazing feature'`)
-4. Push to the branch (`git push origin feature/amazing-feature`)
-5. Open a Pull Request
-
 ### Development Setup
 1. Follow setup instructions above
 2. Run `npm run dev` for development mode
@@ -617,13 +603,5 @@ client/
 
 This project is licensed under the MIT License - see the LICENSE file for details.
 
-## Support
-
-For support and questions:
-- Create an issue in the repository
-- Check existing documentation
-- Review API endpoints and WebSocket events above
-
+Thanks
 ---
-
-**Note**: This application demonstrates modern full-stack development practices with real-time communication, content moderation, and scalable architecture patterns.
