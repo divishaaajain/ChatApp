@@ -168,7 +168,7 @@ const userService = {
 
   async authenticateUser(email, password, ipAddress = null) {
     const user = await userRepository.findByEmail(email, true);
-    if (!user) throw createError.unauthorized("User not found");
+    if (!user) throw createError.notFound("User not found");
 
     const isValidPassword = await bcrypt.compare(password, user.password);
 

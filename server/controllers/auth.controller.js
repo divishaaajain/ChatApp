@@ -51,7 +51,7 @@ const getProfile = async (req, res, next) => {
     if (!user) {
       const error = new Error("User not found");
       error.statusCode = 404;
-      error.errorCode = "USER_NOT_FOUND";
+      error.errorCode = "NOT_FOUND";
       throw error;
     }
 

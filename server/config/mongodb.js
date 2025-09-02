@@ -4,7 +4,7 @@ const mongoose = require('mongoose');
 let isConnected = false;
 const connectMongoDB = async () => {
   try {
-    const mongoURI = process.env.MONGODB_URI;
+    const mongoURI = `${process.env.MONGODB_URI}`;
     
     if (!mongoURI) {
       throw new Error('MONGODB_URI environment variable is not set');
@@ -33,7 +33,7 @@ const connectMongoDB = async () => {
     console.error('MongoDB connection error:', error.message);
     isConnected = false;
     
-    if (process.env.NODE_ENV === 'production') {
+    if (`${process.env.NODE_ENV}` === 'production') {
       throw error;
     }
     return null;

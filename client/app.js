@@ -132,7 +132,7 @@ class ChatApp {
 
         if (error.code === "VALIDATION_ERROR") {
           this.showToast(error.error || "Validation failed", "error");
-        } else if (error.code === "USER_NOT_FOUND") {
+        } else if (error.code === "NOT_FOUND") {
           this.showToast("User does not exist. Sign up to continue.", "error");
           setTimeout(() => {
             document.getElementById("signup-tab").click();

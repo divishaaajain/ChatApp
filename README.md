@@ -135,11 +135,11 @@ MESSAGE_RATE_LIMIT_MAX=30
 #### PostgreSQL Setup
 1. Create a new PostgreSQL database named `chatApp`
 2. Update the connection details in `.env`
-3. The application will automatically sync models on startup
+3. The application will automatically create tables and sync models on startup
 
 #### MongoDB Setup
 - Configure MongoDB Atlas or local MongoDB connection
-- The application will automatically create collections and indexes
+- The application will automatically create collections and indexes on startup
 
 ### 4. Start the Application
 
@@ -149,10 +149,6 @@ npm run dev
 
 # Production mode
 npm start
-
-# Optional: Database management scripts
-npm run setup-db    # Initialize database schema
-npm run reset-db    # Reset database (WARNING: Deletes all data)
 ```
 
 The backend API will be available at `http://localhost:3000`
